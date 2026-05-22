@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Figurinhas Copa 2026 – Controle</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --card: #1a2235;
+    --border: #2a3a5c;
+    --text: #e8edf5;
+    --muted: #7a8aaa;
+    --accent: #3b6fd4;
+    --green: #16a34a;
+    --green-bg: #052e16;
+    --green-border: #15803d;
+    --yellow: #ca8a04;
+    --yellow-bg: #1c1206;
+    --yellow-border: #a16207;
+    --group-color: #3b6fd4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d1b3e 0%, #1a1030 100%);
+    border-bottom: 2px solid #2a3a5c;
+    padding: 1.2rem 1.5rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .header-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    letter-spacing: 0.02em;
+    line-height: 1;
+    color: #fff;
+  }
+  .header-title span {
+    color: #f59e0b;
+  }
+  .header-badge {
+    background: #f59e0b;
+    color: #000;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .header-stats {
+    margin-left: auto;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #1a2235;
+    border: 1px solid #2a3a5c;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.85rem;
+  }
+  .stat-pill .dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .dot-green { background: #16a34a; }
+  .dot-yellow { background: #ca8a04; }
+  .dot-gray { background: #4a5568; }
+  .stat-num { font-weight: 600; color: #fff; }
+
+  /* LEGEND */
+  .legend {
+    max-width: 1400px;
+    margin: 0.8rem auto 0;
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; }
+  .legend-swatch {
+    width: 28px; height: 18px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sw-default { background: #1e2d47; border-color: #2a3a5c; color: var(--muted); }
+  .sw-green { background: #052e16; border-color: #15803d; color: #4ade80; }
+  .sw-yellow { background: #1c1206; border-color: #a16207; color: #fbbf24; }
+
+  /* CONTROLS */
+  .controls {
+    max-width: 1400px;
+    margin: 1rem auto;
+    padding: 0 1.5rem;
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 180px;
+    max-width: 320px;
+  }
+  .search-wrap input {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.9rem;
+    padding: 8px 12px 8px 36px;
+    outline: none;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-icon {
+    position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+    color: var(--muted); font-size: 16px; pointer-events: none;
+  }
+  .btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #243050; border-color: var(--accent); }
+  .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn-danger { border-color: #7f1d1d; color: #fca5a5; }
+  .btn-danger:hover { background: #450a0a; border-color: #ef4444; }
+
+  /* MAIN GRID */
+  .main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem 3rem;
+  }
+
+  /* GROUP SECTION */
+  .group-section {
+    margin-bottom: 2rem;
+  }
+  .group-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .group-label {
+    background: var(--accent);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .group-label.fwc { background: #7c3aed; }
+  .group-label.cc { background: #0f766e; }
+  .group-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .group-progress {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .group-progress span { color: #4ade80; font-weight: 600; }
+
+  /* COUNTRY ROW */
+  .country-row {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 4px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .country-name {
+    width: 160px;
+    min-width: 130px;
+    padding: 6px 10px;
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .flag-emoji { font-size: 1.1rem; line-height: 1; }
+  .country-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .country-full {
+    font-size: 0.7rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1;
+  }
+  .country-code {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  /* STICKERS GRID */
+  .stickers {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 4px 6px;
+  }
+  .sticker {
+    min-width: 32px;
+    height: 28px;
+    padding: 0 6px;
+    background: #1e2d47;
+    border: 1px solid #2a3a5c;
+    border-radius: 5px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: var(--muted);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.1s, background 0.15s, border-color 0.15s, color 0.15s;
+    user-select: none;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+  .sticker:hover {
+    transform: scale(1.1);
+    border-color: #4a6aaa;
+  }
+  .sticker:active { transform: scale(0.95); }
+
+  /* STATE: colada */
+  .sticker.colada {
+    background: #052e16;
+    border-color: #15803d;
+    color: #4ade80;
+  }
+  /* STATE: repetida */
+  .sticker.repetida {
+    background: #1c1206;
+    border-color: #a16207;
+    color: #fbbf24;
+  }
+
+  /* SPECIAL ROWS (FWC, CC) */
+  .row-special .stickers .sticker {
+    min-width: 36px;
+  }
+
+  /* SEPARADOR DE GRUPOS */
+  .groups-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 2rem 0;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #1a2235;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    color: var(--text);
+    transition: transform 0.3s;
+    z-index: 999;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* MODAL FALTANTES */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    max-width: 700px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+  }
+  .modal-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+  .modal-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.3rem;
+  }
+  .modal-close {
+    background: none; border: none; color: var(--muted);
+    font-size: 1.5rem; cursor: pointer; line-height: 1;
+  }
+  .modal-close:hover { color: var(--text); }
+  .missing-list {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+  }
+  .missing-tag {
+    background: #1e2d47;
+    border: 1px solid #2a3a5c;
+    border-radius: 5px;
+    padding: 3px 10px;
+    color: var(--muted);
+  }
+  .missing-section { margin-bottom: 1rem; }
+  .missing-section-title {
+    font-size: 0.75rem; color: var(--muted);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .country-name { width: 90px; min-width: 80px; }
+    .country-full { display: none; }
+    .sticker { min-width: 26px; height: 24px; font-size: 0.68rem; padding: 0 4px; }
+    .header-stats { width: 100%; }
+    .controls { gap: 0.5rem; }
+  }
+
+  @media (max-width: 480px) {
+    .country-name { width: 72px; min-width: 66px; padding: 4px 6px; }
+    .sticker { min-width: 22px; height: 22px; font-size: 0.62rem; padding: 0 2px; }
+    .stickers { gap: 2px; padding: 3px 4px; }
+  }
+
+  .hidden { display: none !important; }
+
+  /* Progress bar */
+  .progress-bar-wrap {
+    height: 3px; background: #1e2d47; border-radius: 2px;
+    margin-bottom: 0.5rem; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; background: #16a34a;
+    border-radius: 2px; transition: width 0.3s;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+        <div class="header-title">⚽ COPA <span>2026</span></div>
+        <div class="header-badge">FIFA WORLD CUP</div>
+      </div>
+      <div style="font-size:0.8rem;color:#7a8aaa;font-weight:500">Controle de figurinhas Panini</div>
+    </div>
+    <div class="header-stats">
+      <div class="stat-pill">
+        <span class="dot dot-green"></span>
+        <span class="stat-num" id="stat-coladas">0</span>
+        <span style="color:var(--muted)">coladas</span>
+      </div>
+      <div class="stat-pill">
+        <span class="dot dot-yellow"></span>
+        <span class="stat-num" id="stat-repetidas">0</span>
+        <span style="color:var(--muted)">repetidas</span>
+      </div>
+      <div class="stat-pill">
+        <span class="dot dot-gray"></span>
+        <span class="stat-num" id="stat-faltando">0</span>
+        <span style="color:var(--muted)">faltando</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="legend" style="max-width:1400px;margin:0.8rem auto 0;padding:0 1.5rem;display:flex;gap:1.5rem;font-size:0.8rem;color:#7a8aaa;flex-wrap:wrap">
+  <div class="legend-item"><div class="legend-swatch sw-default">00</div> Não tenho</div>
+  <div class="legend-item"><div class="legend-swatch sw-green">✓</div> Colada (1 clique)</div>
+  <div class="legend-item"><div class="legend-swatch sw-yellow">2x</div> Repetida (2 cliques)</div>
+  <div class="legend-item" style="margin-left:auto;font-size:0.75rem">Clique 3x → volta ao padrão</div>
+</div>
+
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Buscar país ou código..." autocomplete="off">
+  </div>
+  <button class="btn" id="btnMissing">📋 Ver faltantes</button>
+  <button class="btn" id="btnRepeated">🔁 Ver repetidas</button>
+  <button class="btn" id="btnExport">💾 Exportar</button>
+  <button class="btn" id="btnImport">📂 Importar</button>
+  <button class="btn btn-danger" id="btnReset">🗑 Resetar tudo</button>
+  <input type="file" id="fileImport" accept=".json" style="display:none">
+</div>
+
+<div class="main" id="mainContainer"></div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">📋 Figurinhas faltantes</div>
+      <button class="modal-close" id="modalClose">×</button>
+    </div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const FLAGS = {
+  MEX:'🇲🇽',RSA:'🇿🇦',KOR:'🇰🇷',CZE:'🇨🇿',
+  CAN:'🇨🇦',BIH:'🇧🇦',QAT:'🇶🇦',SUI:'🇨🇭',
+  BRA:'🇧🇷',MAR:'🇲🇦',HAI:'🇭🇹',SCO:'🏴󠁧󠁢󠁳󠁣󠁴󠁿',
+  USA:'🇺🇸',PAR:'🇵🇾',AUS:'🇦🇺',TUR:'🇹🇷',
+  GER:'🇩🇪',CUW:'🇨🇼',CIV:'🇨🇮',ECU:'🇪🇨',
+  NED:'🇳🇱',JPN:'🇯🇵',SWE:'🇸🇪',TUN:'🇹🇳',
+  BEL:'🇧🇪',EGY:'🇪🇬',IRN:'🇮🇷',NZL:'🇳🇿',
+  ESP:'🇪🇸',CPV:'🇨🇻',KSA:'🇸🇦',URU:'🇺🇾',
+  FRA:'🇫🇷',SEN:'🇸🇳',IRQ:'🇮🇶',NOR:'🇳🇴',
+  ARG:'🇦🇷',ALG:'🇩🇿',AUT:'🇦🇹',JOR:'🇯🇴',
+  POR:'🇵🇹',COD:'🇨🇩',UZB:'🇺🇿',COL:'🇨🇴',
+  ENG:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',CRO:'🇭🇷',GHA:'🇬🇭',PAN:'🇵🇦'
+};
+
+const DATA = [
+  { group:'A', teams:[
+    {name:'México', code:'MEX'},
+    {name:'África do Sul', code:'RSA'},
+    {name:'Coréia do Sul', code:'KOR'},
+    {name:'Rep. Tcheca', code:'CZE'},
+  ]},
+  { group:'B', teams:[
+    {name:'Canadá', code:'CAN'},
+    {name:'Bósnia', code:'BIH'},
+    {name:'Catar', code:'QAT'},
+    {name:'Suíça', code:'SUI'},
+  ]},
+  { group:'C', teams:[
+    {name:'Brasil', code:'BRA'},
+    {name:'Marrocos', code:'MAR'},
+    {name:'Haiti', code:'HAI'},
+    {name:'Escócia', code:'SCO'},
+  ]},
+  { group:'D', teams:[
+    {name:'Estados Unidos', code:'USA'},
+    {name:'Paraguai', code:'PAR'},
+    {name:'Austrália', code:'AUS'},
+    {name:'Turquia', code:'TUR'},
+  ]},
+  { group:'E', teams:[
+    {name:'Alemanha', code:'GER'},
+    {name:'Curaçao', code:'CUW'},
+    {name:'Costa do Marfim', code:'CIV'},
+    {name:'Equador', code:'ECU'},
+  ]},
+  { group:'F', teams:[
+    {name:'Holanda', code:'NED'},
+    {name:'Japão', code:'JPN'},
+    {name:'Suécia', code:'SWE'},
+    {name:'Tunísia', code:'TUN'},
+  ]},
+  { group:'G', teams:[
+    {name:'Bélgica', code:'BEL'},
+    {name:'Egito', code:'EGY'},
+    {name:'Irã', code:'IRN'},
+    {name:'Nova Zelândia', code:'NZL'},
+  ]},
+  { group:'H', teams:[
+    {name:'Espanha', code:'ESP'},
+    {name:'Cabo Verde', code:'CPV'},
+    {name:'Arábia Saudita', code:'KSA'},
+    {name:'Uruguai', code:'URU'},
+  ]},
+  { group:'I', teams:[
+    {name:'França', code:'FRA'},
+    {name:'Senegal', code:'SEN'},
+    {name:'Iraque', code:'IRQ'},
+    {name:'Noruega', code:'NOR'},
+  ]},
+  { group:'J', teams:[
+    {name:'Argentina', code:'ARG'},
+    {name:'Argélia', code:'ALG'},
+    {name:'Áustria', code:'AUT'},
+    {name:'Jordânia', code:'JOR'},
+  ]},
+  { group:'K', teams:[
+    {name:'Portugal', code:'POR'},
+    {name:'Congo', code:'COD'},
+    {name:'Uzbequistão', code:'UZB'},
+    {name:'Colômbia', code:'COL'},
+  ]},
+  { group:'L', teams:[
+    {name:'Inglaterra', code:'ENG'},
+    {name:'Croácia', code:'CRO'},
+    {name:'Gana', code:'GHA'},
+    {name:'Panamá', code:'PAN'},
+  ]},
+];
+
+// FWC and CC special rows
+const SPECIAL = [
+  {
+    label:'FWC',
+    title:'FIFA World Cup History',
+    code:'FWC',
+    stickers:['00','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19']
+  },
+  {
+    label:'CC',
+    title:'Figurinhas da Coca-Cola',
+    code:'CC',
+    stickers:['CC1','CC2','CC3','CC4','CC5','CC6','CC7','CC8','CC9','CC10','CC11','CC12','CC13','CC14']
+  }
+];
+
+// State: { [id]: 0=none, 1=colada, 2=repetida }
+let state = {};
+
+function getStickerIds(code, nums) {
+  return nums.map(n => `${code}_${n}`);
+}
+
+function loadState() {
+  try {
+    const s = localStorage.getItem('copa2026_stickers');
+    if (s) state = JSON.parse(s);
+  } catch(e) {}
+}
+
+function saveState() {
+  localStorage.setItem('copa2026_stickers', JSON.stringify(state));
+}
+
+function cycleSticker(id, el) {
+  const cur = state[id] || 0;
+  const next = (cur + 1) % 3;
+  if (next === 0) delete state[id];
+  else state[id] = next;
+  saveState();
+  updateStickerEl(el, id);
+  updateStats();
+  updateGroupProgress();
+}
+
+function updateStickerEl(el, id) {
+  const v = state[id] || 0;
+  el.classList.remove('colada','repetida');
+  if (v === 1) el.classList.add('colada');
+  if (v === 2) {
+    el.classList.add('colada');
+    el.classList.add('repetida');
+  };
+}
+
+function updateStats() {
+  let coladas=0, repetidas=0, total=0;
+  document.querySelectorAll('.sticker').forEach(el => {
+    total++;
+    const id = el.dataset.id;
+    const v = state[id]||0;
+    if (v===1) coladas++;
+    if (v===2) {
+        coladas++;
+        repetidas++;
+    };
+  });
+  const faltando = total - coladas;
+  document.getElementById('stat-coladas').textContent = coladas;
+  document.getElementById('stat-repetidas').textContent = repetidas;
+  document.getElementById('stat-faltando').textContent = faltando;
+}
+
+function updateGroupProgress() {
+  document.querySelectorAll('[data-group-prog]').forEach(el => {
+    const group = el.dataset.groupProg;
+    const stickers = document.querySelectorAll(`[data-group="${group}"] .sticker`);
+    let total = stickers.length, done = 0;
+    stickers.forEach(s => { if (((state[s.dataset.id]||0)===1) || (state[s.dataset.id]||0)===2) done++; });
+    el.innerHTML = `<span>${done}</span>/${total} coladas`;
+  });
+}
+
+function buildStickers(code, nums) {
+  const wrap = document.createElement('div');
+  wrap.className = 'stickers';
+  nums.forEach(n => {
+    const id = `${code}_${n}`;
+    const btn = document.createElement('button');
+    btn.className = 'sticker';
+    btn.dataset.id = id;
+    btn.textContent = isNaN(n) ? n : `${n}`;
+    const v = state[id]||0;
+    if (v===1) btn.classList.add('colada');
+    if (v===2) {
+        btn.classList.add('colada');
+        btn.classList.add('repetida');
+    };
+    btn.addEventListener('click', () => cycleSticker(id, btn));
+    wrap.appendChild(btn);
+  });
+  return wrap;
+}
+
+function buildTeamRow(team) {
+  const row = document.createElement('div');
+  row.className = 'country-row';
+
+  const nameDiv = document.createElement('div');
+  nameDiv.className = 'country-name';
+  nameDiv.innerHTML = `
+    <span class="flag-emoji">${FLAGS[team.code]||'🏳'}</span>
+    <div class="country-text">
+      <div class="country-full">${team.name}</div>
+      <div class="country-code">${team.code}</div>
+    </div>
+  `;
+
+  const nums = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20];
+  const stickersDiv = buildStickers(team.code, nums);
+
+  row.appendChild(nameDiv);
+  row.appendChild(stickersDiv);
+  return row;
+}
+
+function buildSpecialRow(spec) {
+  const row = document.createElement('div');
+  row.className = 'country-row row-special';
+
+  const nameDiv = document.createElement('div');
+  nameDiv.className = 'country-name';
+  nameDiv.innerHTML = `
+    <div class="country-text">
+      <div class="country-full" style="font-size:0.6rem">${spec.title}</div>
+      <div class="country-code" style="font-size:0.85rem">${spec.label}</div>
+    </div>
+  `;
+
+  const stickersDiv = buildStickers(spec.code, spec.stickers);
+  row.appendChild(nameDiv);
+  row.appendChild(stickersDiv);
+  return row;
+}
+
+function buildGroupSection(grp) {
+  const section = document.createElement('div');
+  section.className = 'group-section';
+  section.dataset.group = grp.group;
+
+  const header = document.createElement('div');
+  header.className = 'group-header';
+  header.innerHTML = `
+    <div class="group-label">GRUPO ${grp.group}</div>
+    <div class="group-title">${grp.teams.map(t=>t.name).join(' · ')}</div>
+    <div class="group-progress" data-group-prog="${grp.group}">—</div>
+  `;
+
+  const progWrap = document.createElement('div');
+  progWrap.className = 'progress-bar-wrap';
+  const progFill = document.createElement('div');
+  progFill.className = 'progress-bar-fill';
+  progFill.id = `prog-${grp.group}`;
+  progFill.style.width = '0%';
+  progWrap.appendChild(progFill);
+
+  section.appendChild(header);
+  section.appendChild(progWrap);
+
+  grp.teams.forEach(team => {
+    section.appendChild(buildTeamRow(team));
+  });
+  return section;
+}
+
+function renderAll() {
+  const container = document.getElementById('mainContainer');
+  container.innerHTML = '';
+
+  // Groups A–F
+  const half1 = DATA.slice(0,6);
+  half1.forEach(g => container.appendChild(buildGroupSection(g)));
+
+  const div1 = document.createElement('div');
+  div1.className = 'groups-divider';
+  container.appendChild(div1);
+
+  // Groups G–L
+  const half2 = DATA.slice(6);
+  half2.forEach(g => container.appendChild(buildGroupSection(g)));
+
+  const div2 = document.createElement('div');
+  div2.className = 'groups-divider';
+  container.appendChild(div2);
+
+  // Special rows: FWC + CC
+  const specSection = document.createElement('div');
+  specSection.className = 'group-section';
+  const specHeader = document.createElement('div');
+  specHeader.className = 'group-header';
+  specHeader.innerHTML = `<div class="group-label fwc">ESPECIAIS</div><div class="group-title">FIFA World Cup History + Coca-Cola</div>`;
+  specSection.appendChild(specHeader);
+  SPECIAL.forEach(s => specSection.appendChild(buildSpecialRow(s)));
+  container.appendChild(specSection);
+
+  updateStats();
+  updateGroupProgress();
+  updateProgressBars();
+}
+
+function updateProgressBars() {
+  DATA.forEach(g => {
+    const stickers = document.querySelectorAll(`[data-group="${g.group}"] .sticker`);
+    let total = stickers.length, done = 0;
+    stickers.forEach(s => { if (((state[s.dataset.id]||0)===1) || (state[s.dataset.id]||0)===2) done++; });
+    const bar = document.getElementById(`prog-${g.group}`);
+    if (bar) bar.style.width = total ? Math.round(done/total*100)+'%' : '0%';
+  });
+}
+
+// SEARCH
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  document.querySelectorAll('.country-row').forEach(row => {
+    if (!q) { row.style.display = ''; return; }
+    const code = row.querySelector('.country-code');
+    const full = row.querySelector('.country-full');
+    const text = ((code?code.textContent:'')+' '+(full?full.textContent:'')).toLowerCase();
+    row.style.display = text.includes(q) ? '' : 'none';
+  });
+  document.querySelectorAll('.group-section').forEach(sec => {
+    const rows = sec.querySelectorAll('.country-row');
+    const anyVisible = Array.from(rows).some(r => r.style.display !== 'none');
+    sec.style.display = anyVisible ? '' : 'none';
+  });
+});
+
+// RESET
+document.getElementById('btnReset').addEventListener('click', () => {
+  if (!confirm('Resetar TUDO? Essa ação não pode ser desfeita.')) return;
+  state = {};
+  saveState();
+  document.querySelectorAll('.sticker').forEach(el => {
+    el.classList.remove('colada','repetida');
+  });
+  updateStats();
+  updateGroupProgress();
+  updateProgressBars();
+  showToast('Controle resetado!');
+});
+
+// EXPORT
+document.getElementById('btnExport').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'figurinhas-copa2026.json';
+  a.click();
+  showToast('Arquivo exportado!');
+});
+
+// IMPORT
+document.getElementById('btnImport').addEventListener('click', () => {
+  document.getElementById('fileImport').click();
+});
+document.getElementById('fileImport').addEventListener('change', function() {
+  const file = this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      state = JSON.parse(e.target.result);
+      saveState();
+      document.querySelectorAll('.sticker').forEach(el => updateStickerEl(el, el.dataset.id));
+      updateStats();
+      updateGroupProgress();
+      updateProgressBars();
+      showToast('Dados importados com sucesso!');
+    } catch(err) {
+      alert('Arquivo inválido.');
+    }
+  };
+  reader.readAsText(file);
+  this.value = '';
+});
+
+// MODAL REPETIDAS
+document.getElementById('btnRepeated').addEventListener('click', () => {
+  const repeated = {};
+  
+  // 1. Filtra apenas as que têm o status 2 (repetidas)
+  document.querySelectorAll('.sticker').forEach(el => {
+    const id = el.dataset.id;
+    if (state[id] === 2) {
+      const [code, num] = id.split('_');
+      if (!repeated[code]) repeated[code] = [];
+      repeated[code].push(num);
+    }
+  });
+
+  // 2. Muda o título do modal para fazer sentido
+  document.querySelector('.modal-title').textContent = '🔁 Figurinhas repetidas';
+
+  const content = document.getElementById('modalContent');
+  content.innerHTML = '';
+
+  // 3. Mensagem caso não tenha nenhuma repetida
+  if (!Object.keys(repeated).length) {
+    content.innerHTML = '<p style="color:#fbbf24;font-size:1rem">Nenhuma figurinha repetida no momento!</p>';
+  } else {
+    // Agrupa por grupo e renderiza com as MESMAS classes de estilo
+    DATA.forEach(g => {
+      g.teams.forEach(t => {
+        if (repeated[t.code] && repeated[t.code].length) {
+          const sec = document.createElement('div');
+          sec.className = 'missing-section';
+          sec.innerHTML = `<div class="missing-section-title">${FLAGS[t.code]||''} ${t.name} (${t.code})</div>`;
+          
+          const list = document.createElement('div');
+          list.className = 'missing-list';
+          
+          repeated[t.code].forEach(n => {
+            const tag = document.createElement('div');
+            tag.className = 'missing-tag';
+            // Opcional: deixei um leve toque amarelado direto no estilo para diferenciar visualmente das faltantes
+            tag.style.borderColor = '#a16207'; 
+            tag.style.color = '#fbbf24';
+            tag.textContent = `${t.code} ${n}`;
+            list.appendChild(tag);
+          });
+          
+          sec.appendChild(list);
+          content.appendChild(sec);
+        }
+      });
+    });
+    
+    SPECIAL.forEach(s => {
+      if (repeated[s.code] && repeated[s.code].length) {
+        const sec = document.createElement('div');
+        sec.className = 'missing-section';
+        sec.innerHTML = `<div class="missing-section-title">${s.title}</div>`;
+        
+        const list = document.createElement('div');
+        list.className = 'missing-list';
+        
+        repeated[s.code].forEach(n => {
+          const tag = document.createElement('div');
+          tag.className = 'missing-tag';
+          tag.style.borderColor = '#a16207'; 
+          tag.style.color = '#fbbf24';
+          tag.textContent = n;
+          list.appendChild(tag);
+        });
+        
+        sec.appendChild(list);
+        content.appendChild(sec);
+      }
+    });
+  }
+  
+  document.getElementById('modal').classList.add('open');
+});
+
+// MODAL FALTANTES
+document.getElementById('btnMissing').addEventListener('click', () => {
+  const missing = {};
+  document.querySelectorAll('.sticker').forEach(el => {
+    const id = el.dataset.id;
+    if (!state[id]) {
+      const [code, num] = id.split('_');
+      if (!missing[code]) missing[code] = [];
+      missing[code].push(num);
+    }
+  });
+
+  const content = document.getElementById('modalContent');
+  content.innerHTML = '';
+
+  if (!Object.keys(missing).length) {
+    content.innerHTML = '<p style="color:#4ade80;font-size:1rem">🎉 Parabéns! Álbum completo!</p>';
+  } else {
+    // Group by group
+    DATA.forEach(g => {
+      g.teams.forEach(t => {
+        if (missing[t.code] && missing[t.code].length) {
+          const sec = document.createElement('div');
+          sec.className = 'missing-section';
+          sec.innerHTML = `<div class="missing-section-title">${FLAGS[t.code]||''} ${t.name} (${t.code})</div>`;
+          const list = document.createElement('div');
+          list.className = 'missing-list';
+          missing[t.code].forEach(n => {
+            const tag = document.createElement('div');
+            tag.className = 'missing-tag';
+            tag.textContent = `${t.code} ${n}`;
+            list.appendChild(tag);
+          });
+          sec.appendChild(list);
+          content.appendChild(sec);
+        }
+      });
+    });
+    SPECIAL.forEach(s => {
+      if (missing[s.code] && missing[s.code].length) {
+        const sec = document.createElement('div');
+        sec.className = 'missing-section';
+        sec.innerHTML = `<div class="missing-section-title">${s.title}</div>`;
+        const list = document.createElement('div');
+        list.className = 'missing-list';
+        missing[s.code].forEach(n => {
+          const tag = document.createElement('div');
+          tag.className = 'missing-tag';
+          tag.textContent = n;
+          list.appendChild(tag);
+        });
+        sec.appendChild(list);
+        content.appendChild(sec);
+      }
+    });
+  }
+  document.getElementById('modal').classList.add('open');
+});
+document.getElementById('modalClose').addEventListener('click', () => {
+  document.getElementById('modal').classList.remove('open');
+});
+document.getElementById('modal').addEventListener('click', e => {
+  if (e.target === document.getElementById('modal'))
+    document.getElementById('modal').classList.remove('open');
+});
+
+// TOAST
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// INIT
+loadState();
+renderAll();
+</script>
+</body>
+</html>
